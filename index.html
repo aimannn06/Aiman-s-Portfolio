@@ -1517,6 +1517,12 @@
     /* =========================================================
        RESPONSIVE – TABLET LANDSCAPE
        ========================================================= */
+    @media (max-width: 1100px) {
+      .nav-links {
+        gap: 18px;
+      }
+    }
+
     @media (max-width: 1024px) {
       .hero-grid {
         grid-template-columns: 1fr 280px;
@@ -1524,12 +1530,12 @@
       }
 
       .skills-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
       }
 
       .edu-block,
       .certs-grid {
-        grid-column: span 1;
+        grid-column: span 2;
       }
 
       .projects-grid {
@@ -1538,6 +1544,36 @@
 
       .design-works-grid {
         grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Tablet / iPad Portrait (iPad Mini, iPad Air, iPad Pro 11" & 12.9" portrait) */
+    @media (max-width: 960px), (max-width: 1024px) and (orientation: portrait) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hero-summary {
+        max-width: 100%;
+      }
+
+      .photocard {
+        max-width: 310px;
+        margin: 0 auto;
+      }
+
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
       }
     }
 
@@ -1621,17 +1657,13 @@
         grid-template-columns: 1fr;
       }
 
-      .skills-layout {
-        grid-template-columns: 1fr;
+      .certs-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
 
-      .edu-block,
-      .certs-grid {
-        grid-column: span 1;
-      }
-
-      .certs-grid {
-        grid-template-columns: 1fr;
+      #resumeIframe {
+        height: 72vh !important;
+        min-height: 460px;
       }
 
       .contact-layout {
@@ -1651,6 +1683,33 @@
 
       .footer-links {
         gap: 12px 18px;
+      }
+    }
+
+    /* =========================================================
+       RESPONSIVE – LARGE MOBILE / SMALL TABLET (<= 640px)
+       ========================================================= */
+    @media (max-width: 640px) {
+      .skills-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .edu-block,
+      .certs-grid {
+        grid-column: span 1;
+      }
+
+      .certs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-nav-bar {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .prj-hero-showcase {
+        min-height: 340px;
       }
     }
 
@@ -1729,7 +1788,8 @@
       }
 
       .photocard {
-        max-width: 100%;
+        max-width: 260px;
+        margin: 0 auto;
       }
 
       .design-works-stats {
@@ -1771,6 +1831,23 @@
     /* =========================================================
        RESPONSIVE – SMALL MOBILE
        ========================================================= */
+    /* Mobile Landscape (short viewport height) */
+    @media (min-width: 560px) and (max-height: 520px) and (orientation: landscape) {
+      #hero {
+        padding: 36px 0 40px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr 220px;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .photocard {
+        max-width: 220px;
+      }
+    }
+
     @media (max-width: 360px) {
       .hero-name {
         font-size: 1.8rem;
@@ -1778,6 +1855,10 @@
 
       .container {
         padding: 0 14px;
+      }
+
+      .photocard {
+        max-width: 230px;
       }
 
       .exp-card {
@@ -5872,7 +5953,7 @@
           <p class="hero-summary">
             I am a Mechanical Design Engineer driven by the intersection of engineering innovation,
             precision, and practical design. Specialising in 3D CAD modelling, product development,
-            and mechanical system design, I bring proficiency in SolidWorks, complex assembly
+            and mechanical system design, I bring proficiency in design, complex assembly
             modelling, sheet metal design, GD&amp;T, and engineering documentation. My approach
             combines engineering principles with analytical problem-solving to develop
             technically robust, efficient, and purpose-driven design solutions.
