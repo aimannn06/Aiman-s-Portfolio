@@ -1,0 +1,9 @@
+# Local helper scripts & inventory
+*.ps1
+*.txt
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
