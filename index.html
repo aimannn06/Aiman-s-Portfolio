@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -238,6 +238,19 @@
     .nav-links a:hover::after,
     .nav-links a.active::after {
       width: 100%;
+    }
+
+    .nav-links a.nav-design-highlight,
+    .mobile-nav a.nav-design-highlight {
+      color: var(--accent);
+      text-shadow: 0 0 10px rgba(6, 182, 212, 0.35), 0 0 22px rgba(6, 182, 212, 0.18);
+    }
+
+    .nav-links a.nav-design-highlight:hover,
+    .nav-links a.nav-design-highlight.active,
+    .mobile-nav a.nav-design-highlight:hover {
+      color: #22D3EE;
+      text-shadow: 0 0 12px rgba(6, 182, 212, 0.55), 0 0 26px rgba(6, 182, 212, 0.28);
     }
 
     .btn-resume {
@@ -5813,7 +5826,7 @@
       <nav class="nav-links">
         <a href="#hero">Profile</a>
         <a href="#experience">Experience</a>
-        <a href="#design-works">Design Projects</a>
+        <a href="#design-works" class="nav-design-highlight">Design Projects</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills &amp; Credentials</a>
         <a href="#contact">Contact</a>
@@ -5831,7 +5844,7 @@
     <nav class="mobile-nav" id="mobileNav">
       <a href="#hero" class="mobile-link">Profile</a>
       <a href="#experience" class="mobile-link">Experience</a>
-      <a href="#design-works" class="mobile-link">Design Projects</a>
+      <a href="#design-works" class="mobile-link nav-design-highlight">Design Projects</a>
       <a href="#projects" class="mobile-link">Projects</a>
       <a href="#skills" class="mobile-link">Skills &amp; Credentials</a>
       <a href="#contact" class="mobile-link">Contact</a>
@@ -5861,7 +5874,7 @@
             precision, and practical design. Specialising in 3D CAD modelling, product development,
             and mechanical system design, I bring proficiency in SolidWorks, complex assembly
             modelling, sheet metal design, GD&amp;T, and engineering documentation. My approach
-            combines sound engineering principles with analytical problem-solving to develop
+            combines engineering principles with analytical problem-solving to develop
             technically robust, efficient, and purpose-driven design solutions.
           </p>
           <div class="hero-cta-row">
@@ -5888,20 +5901,7 @@
           <div class="photocard">
             <div class="photocard-inner">
               <div class="photo-slot">
-                <!--
-                  TO ADD YOUR PHOTO:
-                  1. Place your headshot image in the same folder as index.html
-                  2. Replace the photo-placeholder div below with:
-                     <img src="your-photo.jpg" alt="Muhammad Aiman S">
-                -->
-                <div class="photo-placeholder">
-                  <svg viewBox="0 0 80 80">
-                    <circle cx="40" cy="28" r="16" stroke-linecap="round" />
-                    <path d="M10 72c0-16.569 13.431-30 30-30s30 13.431 30 30" />
-                    <rect x="4" y="4" width="72" height="72" rx="6" />
-                  </svg>
-                  <p>Upload a clean,<br>well-lit portrait here.<br>Replace placeholder<br>with your image.</p>
-                </div>
+                <img src="media/profile/profile-photo.jpg" alt="Muhammad Aiman S" />
               </div>
             </div>
             <div class="photocard-nameplate">
@@ -6647,7 +6647,7 @@
       <div class="footer-links">
         <a href="#hero">Profile</a>
         <a href="#experience">Experience</a>
-        <a href="#design-works">Design Projects</a>
+        <a href="#design-works" class="nav-design-highlight">Design Projects</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
@@ -9055,9 +9055,14 @@
       const modal = document.getElementById(modalId);
       if (modal) {
         modal.style.display = 'block';
-        setTimeout(() => {
+        modal.scrollTop = 0;
+        requestAnimationFrame(() => {
+          modal.scrollTop = 0;
           modal.classList.add('active');
-        }, 10);
+        });
+        setTimeout(() => {
+          modal.scrollTop = 0;
+        }, 20);
         document.body.style.overflow = 'hidden';
 
         // Auto-play videos with mute for GIF-like experience
@@ -9137,6 +9142,7 @@
         });
         modal.classList.remove('active');
         setTimeout(() => {
+          modal.scrollTop = 0;
           modal.style.display = 'none';
         }, 300);
         document.body.style.overflow = '';
@@ -9241,7 +9247,11 @@
       document.body.style.overflow = 'hidden';
       modal.scrollTop = 0;
       requestAnimationFrame(function () {
-        requestAnimationFrame(function () { modal.style.opacity = '1'; });
+        modal.scrollTop = 0;
+        requestAnimationFrame(function () {
+          modal.scrollTop = 0;
+          modal.style.opacity = '1';
+        });
       });
     }
 
